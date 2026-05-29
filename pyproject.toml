@@ -1,0 +1,41 @@
+[project]
+name = "rag-fiap"
+version = "0.1.0"
+description = "Assistente de estudos RAG sobre materiais FIAP — 100% local, GPU"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2",
+    "langchain>=0.3",
+    "langchain-ollama",
+    "langchain-community",
+    "sentence-transformers",
+    "FlagEmbedding",
+    "psycopg2-binary",
+    "pgvector",
+    "pdfplumber",
+    "streamlit",
+    "langfuse",
+    "pydantic-settings",
+    "python-dotenv",
+    "torch",
+    "tqdm",
+    "click",
+    "tabulate",
+]
+
+[project.scripts]
+ingest = "scripts.ingest:main"
+stats = "scripts.stats:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["config", "ingestion", "storage", "agent", "interfaces", "scripts"]
+
+[tool.uv]
+dev-dependencies = [
+    "pytest>=8.0",
+    "pytest-asyncio",
+]
